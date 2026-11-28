@@ -5,6 +5,8 @@
 [![Model Context Protocol](https://img.shields.io/badge/Protocol-MCP%20JSON--RPC-green.svg)](https://modelcontextprotocol.io/)
 [![Test Suite](https://img.shields.io/badge/Tests-76%2F76%20Passing%20(100%25)-brightgreen.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)]()
+[![khoap1220-hue/blender-mcp-suite MCP server](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite/badges/score.svg)](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite)
+[![MCPRush Grade-A](https://img.shields.io/badge/MCPRush-Grade--A%20Profile-2563eb)](https://mcprush.com/khoap1220-hue)
 
 Production-grade, resilient **Model Context Protocol (MCP)** server suite providing deep two-way integration into **Blender 4.1+** on Windows. Designed for autonomous AI agents and developer workflows across **Antigravity**, **Cursor**, **Claude Desktop**, and custom MCP clients.
 
@@ -403,6 +405,7 @@ y:\MCP Blender Agent\
 
 ---
 
-## Need a Custom Production MCP Server?
-
-Built by **Khoa Phan** ([khoaphan.dev/services](https://khoaphan.dev/services/?ref=gh-blender-mcp) • [0%-Fee Escrow on Contra ($145)](https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents)).
+## Custom Enterprise MCP & Webhook Engineering
+Need a production-hardened MCP server (OAuth 2.1, tenant scoping, annotation mutation guards, Official Registry `server.json` + Glama Grade-A) or replay-safe Stripe/HubSpot/n8n webhook integration?
+- **48h Fixed Starter Slice:** $145 via 0%-fee [Contra Escrow](https://contra.com/khoa_phan_abmwtndn) (100% async — written spec, tested GitHub PR & 2-min walkthrough)
+- **Portfolio & Services:** [khoaphan.dev/services](https://khoaphan.dev/services/?ref=mcp-readme)
