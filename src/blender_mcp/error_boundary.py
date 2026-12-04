@@ -16,12 +16,26 @@ import logging
 import traceback
 from typing import Any, Callable, Dict, List, Optional, Type, Union
 
+from dataclasses import dataclass
+
 try:
     from mcp.types import CallToolResult, ImageContent, TextContent
 except ImportError:
-    CallToolResult = Any  # type: ignore
-    ImageContent = Any  # type: ignore
-    TextContent = Any  # type: ignore
+    @dataclass
+    class TextContent:  # type: ignore[no-redef]
+        type: str
+        text: str
+
+    @dataclass
+    class ImageContent:  # type: ignore[no-redef]
+        type: str
+        data: str
+        mimeType: str
+
+    @dataclass
+    class CallToolResult:  # type: ignore[no-redef]
+        content: List[Any]
+        isError: bool = False
 
 logger = logging.getLogger("blender_mcp.error_boundary")
 

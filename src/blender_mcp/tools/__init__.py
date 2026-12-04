@@ -12,8 +12,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional
 
-from mcp.server.fastmcp import FastMCP
-from mcp.types import CallToolResult
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:  # pragma: no cover - stdlib-only .mcpb runtime
+    FastMCP = Any  # type: ignore[assignment,misc]
+from blender_mcp.error_boundary import CallToolResult
 
 from blender_mcp.error_boundary import (
     ArmatureRiggingError,
@@ -179,30 +182,32 @@ __all__ = [
 ]
 
 
+ALL_TOOL_FUNCTIONS: tuple[Callable[..., Any], ...] = (
+    blender_manage_object,
+    blender_transform_object,
+    blender_manage_hierarchy,
+    blender_get_scene_info,
+    blender_get_object_info,
+    blender_create_material,
+    blender_assign_material,
+    blender_configure_pbr,
+    blender_set_pbr_textures,
+    blender_set_emission,
+    blender_create_armature,
+    blender_bind_skin_weights,
+    blender_setup_ik_constraint,
+    blender_setup_light,
+    blender_setup_world_hdri,
+    blender_setup_camera,
+    blender_camera_track_to,
+    blender_configure_render_engine,
+    blender_render_frame,
+    blender_get_viewport_screenshot,
+    blender_execute_code,
+)
+
+
 def register_all_tools(server: FastMCP) -> None:
     """Register all 20 3D tools + fallback code executor with FastMCP."""
-    tools = [
-        blender_manage_object,
-        blender_transform_object,
-        blender_manage_hierarchy,
-        blender_get_scene_info,
-        blender_get_object_info,
-        blender_create_material,
-        blender_assign_material,
-        blender_configure_pbr,
-        blender_set_pbr_textures,
-        blender_set_emission,
-        blender_create_armature,
-        blender_bind_skin_weights,
-        blender_setup_ik_constraint,
-        blender_setup_light,
-        blender_setup_world_hdri,
-        blender_setup_camera,
-        blender_camera_track_to,
-        blender_configure_render_engine,
-        blender_render_frame,
-        blender_get_viewport_screenshot,
-        blender_execute_code,
-    ]
-    for tool_fn in tools:
+    for tool_fn in ALL_TOOL_FUNCTIONS:
         server.add_tool(tool_fn)

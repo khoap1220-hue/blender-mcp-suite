@@ -11,9 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from mcp.types import CallToolResult
-
-from blender_mcp.error_boundary import error_boundary
+from blender_mcp.error_boundary import CallToolResult, error_boundary
 
 
 @error_boundary

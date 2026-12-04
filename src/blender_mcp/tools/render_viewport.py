@@ -13,9 +13,13 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, Optional
 
-from mcp.types import CallToolResult, ImageContent, TextContent
-
-from blender_mcp.error_boundary import error_boundary, format_mcp_success
+from blender_mcp.error_boundary import (
+    CallToolResult,
+    ImageContent,
+    TextContent,
+    error_boundary,
+    format_mcp_success,
+)
 
 
 @error_boundary

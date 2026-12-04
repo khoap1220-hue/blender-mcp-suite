@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.2",
+  "name": "blender-mcp-suite",
+  "display_name": "Blender 4.1+ Resilient 3D MCP Suite",
+  "version": "1.0.1",
+  "description": "21-tool Blender 4.1+ MCP server with Windows Job Object anti-zombie containment and auto-reconnect",
+  "author": {
+    "name": "Khoa Phan",
+    "email": "khoa@khoaphan.dev",
+    "url": "https://khoaphan.dev/services/?ref=mcp-registry-blender"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khoap1220-hue/blender-mcp-suite.git"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "blender_mcp_launcher.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/blender_mcp_launcher.py"
+      ]
+    }
+  }
+}
