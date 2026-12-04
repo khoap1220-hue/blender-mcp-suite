@@ -1,9 +1,9 @@
 {
-  "manifest_version": "0.2",
+  "manifest_version": "0.3",
   "name": "blender-mcp-suite",
   "display_name": "Blender 4.1+ Resilient 3D MCP Suite",
-  "version": "1.0.1",
-  "description": "21-tool Blender 4.1+ MCP server with Windows Job Object anti-zombie containment and auto-reconnect",
+  "version": "1.0.2",
+  "description": "21-tool Blender 4.1+ MCP server with Windows Job Object anti-zombie containment and auto-reconnect.",
   "author": {
     "name": "Khoa Phan",
     "email": "khoa@khoaphan.dev",
@@ -13,15 +13,166 @@
     "type": "git",
     "url": "https://github.com/khoap1220-hue/blender-mcp-suite.git"
   },
+  "homepage": "https://khoaphan.dev/services/?ref=mcp-registry-blender",
+  "support": "https://github.com/khoap1220-hue/blender-mcp-suite/issues",
+  "icon": "icon.png",
   "license": "MIT",
+  "keywords": [
+    "blender",
+    "3d",
+    "modeling",
+    "pbr",
+    "rigging",
+    "cycles",
+    "mcp",
+    "mcpb"
+  ],
+  "user_config": {
+    "blender_host": {
+      "type": "string",
+      "title": "Blender Daemon Host",
+      "description": "TCP hostname or IPv4 address for the Blender MCP socket daemon.",
+      "default": "127.0.0.1",
+      "required": false
+    },
+    "blender_port": {
+      "type": "string",
+      "title": "Blender Daemon Port",
+      "description": "TCP port for the Blender MCP socket daemon (defaults to 9876).",
+      "default": "9876",
+      "required": false
+    }
+  },
   "server": {
     "type": "python",
     "entry_point": "blender_mcp_launcher.py",
     "mcp_config": {
       "command": "python",
       "args": [
+        "-B",
         "${__dirname}/blender_mcp_launcher.py"
-      ]
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "BLENDER_HOST": "${user_config.blender_host}",
+        "BLENDER_PORT": "${user_config.blender_port}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "blender_manage_object",
+      "description": "Create 3D primitives, duplicate, delete, rename, or select objects in the scene."
+    },
+    {
+      "name": "blender_transform_object",
+      "description": "Adjust position, rotation, and scale of an existing object with optional delta mode and transform application."
+    },
+    {
+      "name": "blender_manage_hierarchy",
+      "description": "Manage parenting relationships and collection grouping with cyclic dependency protection."
+    },
+    {
+      "name": "blender_get_scene_info",
+      "description": "Query scene statistics, active camera, render settings, and hierarchy tree."
+    },
+    {
+      "name": "blender_get_object_info",
+      "description": "Retrieve deep inspect data for a specific object (transforms, bounding box, dimensions, modifiers)."
+    },
+    {
+      "name": "blender_create_material",
+      "description": "Initialize a new material with a modern Principled BSDF node setup."
+    },
+    {
+      "name": "blender_assign_material",
+      "description": "Assign a material to a target 3D object or specific material slot."
+    },
+    {
+      "name": "blender_configure_pbr",
+      "description": "Configure Principled BSDF socket values (Base Color, Metallic, Roughness, IOR, Alpha)."
+    },
+    {
+      "name": "blender_set_pbr_textures",
+      "description": "Connect texture image files to Principled BSDF shader sockets with appropriate color spaces."
+    },
+    {
+      "name": "blender_set_emission",
+      "description": "Adjust emission color and radiant intensity multiplier on Principled BSDF."
+    },
+    {
+      "name": "blender_create_armature",
+      "description": "Generate an Armature object with designated bone hierarchy and 3D head/tail coordinates."
+    },
+    {
+      "name": "blender_bind_skin_weights",
+      "description": "Parent a mesh to an armature and compute automatic skin weights (bone heat weighting)."
+    },
+    {
+      "name": "blender_setup_ik_constraint",
+      "description": "Configure Inverse Kinematics (IK) constraint on an armature pose bone."
+    },
+    {
+      "name": "blender_setup_light",
+      "description": "Create or configure a light source (Sun, Point, Spot, Area)."
+    },
+    {
+      "name": "blender_setup_world_hdri",
+      "description": "Configure world environment lighting and HDRI background texture."
+    },
+    {
+      "name": "blender_setup_camera",
+      "description": "Create or configure camera parameters (focal length, sensor, depth of field)."
+    },
+    {
+      "name": "blender_camera_track_to",
+      "description": "Add a Track-To constraint to lock camera orientation toward a target object."
+    },
+    {
+      "name": "blender_configure_render_engine",
+      "description": "Configure render engine (Cycles vs Eevee), resolution, sample counts, and background alpha."
+    },
+    {
+      "name": "blender_render_frame",
+      "description": "Execute scene render and save still frame to disk."
+    },
+    {
+      "name": "blender_get_viewport_screenshot",
+      "description": "Capture instant 3D viewport snapshot formatted for AI multimodal vision input."
+    },
+    {
+      "name": "blender_execute_code",
+      "description": "Fallback execution of arbitrary Python script inside Blender's main-thread namespace."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "audit-3d-mesh-export-readiness",
+      "description": "Inspect scene hierarchy, mesh transforms, unapplied scale, modifiers, and PBR material slots before GLB/FBX game-engine export.",
+      "arguments": [
+        "object_name",
+        "target_engine"
+      ],
+      "text": "Audit 3D export readiness of `${arguments.object_name}` for `${arguments.target_engine}` using `blender_get_scene_info` and `blender_get_object_info`."
+    },
+    {
+      "name": "stage-pbr-turntable-shot",
+      "description": "Configure Principled BSDF PBR shading, 3-point studio lighting, Track-To camera, and transparent Cycles/Eevee render settings for a target 3D object.",
+      "arguments": [
+        "target_object",
+        "render_engine"
+      ],
+      "text": "Stage a studio PBR turntable shot for `${arguments.target_object}` with `${arguments.render_engine}` using `blender_configure_pbr`, `blender_setup_light`, `blender_setup_camera`, and `blender_camera_track_to`."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
     }
   }
 }

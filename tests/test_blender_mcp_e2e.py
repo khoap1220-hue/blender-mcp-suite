@@ -48,9 +48,11 @@ from blender_mcp.socket_client import (
     BlenderTimeoutError,
 )
 
+from blender_mcp.server import resolve_blender_host, resolve_blender_port
+
 # Test Configuration
-TEST_HOST: str = os.environ.get("BLENDER_HOST", "127.0.0.1")
-TEST_PORT: int = int(os.environ.get("BLENDER_PORT", "9876"))
+TEST_HOST: str = resolve_blender_host()
+TEST_PORT: int = resolve_blender_port()
 
 
 # ==============================================================================

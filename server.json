@@ -3,8 +3,17 @@
   "name": "io.github.khoap1220-hue/blender-mcp-suite",
   "title": "Blender 4.1+ Zero-Zombie 3D MCP Suite",
   "description": "21-tool Blender 4.1+ MCP server with Job Object zero-zombie containment and <210ms auto-reconnect.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://khoaphan.dev/services/?ref=mcp-registry-blender",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/khoap1220-hue/blender-mcp-suite/main/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/khoap1220-hue/blender-mcp-suite",
     "source": "github"
@@ -12,11 +21,27 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.1/blender-mcp-suite.mcpb",
-      "fileSha256": "c3daeb0695e8799a7de989df59a9f28957d0590caffe2635b49ada2d8a91b9a3",
+      "identifier": "https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.2/blender-mcp-suite.mcpb",
+      "fileSha256": "1485a0510a9531635783da3b80a4b55aecc2f37d247d1da6c3fef382dc517e4c",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "BLENDER_HOST",
+          "description": "TCP hostname or IPv4 address for Blender MCP daemon (defaults to 127.0.0.1)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BLENDER_PORT",
+          "description": "TCP port for Blender MCP daemon (defaults to 9876)",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }

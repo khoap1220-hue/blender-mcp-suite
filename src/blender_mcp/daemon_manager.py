@@ -339,8 +339,8 @@ class BlenderBinaryDetector:
     def _from_environment(self) -> List[Tuple[str, str]]:
         res = []
         for var in ["BLENDER_PATH", "BLENDER_EXECUTABLE", "BLENDER_BIN"]:
-            val = os.environ.get(var)
-            if val:
+            val = (os.environ.get(var) or "").strip().strip("\"'").strip()
+            if val and not val.startswith("${user_config.") and not (val.startswith("${") and val.endswith("}")):
                 res.extend(self._resolve_file_or_dir(val, f"Env Var ${var}"))
         return res
 

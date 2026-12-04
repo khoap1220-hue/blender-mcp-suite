@@ -20,7 +20,7 @@ from blender_mcp.socket_client import (
     BlenderProtocolError,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "BlenderBinaryDetector",

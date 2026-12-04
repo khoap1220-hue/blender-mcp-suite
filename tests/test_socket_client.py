@@ -48,6 +48,7 @@ class MockBlenderServer:
         self.host = host
         self.port = port
         self.server_sock: Optional[socket.socket] = None
+        self.client_socks: List[socket.socket] = []
         self.thread: Optional[threading.Thread] = None
         self.running = False
 
@@ -71,6 +72,12 @@ class MockBlenderServer:
 
     def stop(self) -> None:
         self.running = False
+        for cs in list(self.client_socks):
+            try:
+                cs.close()
+            except OSError:
+                pass
+        self.client_socks.clear()
         if self.server_sock:
             try:
                 self.server_sock.close()
@@ -86,7 +93,7 @@ class MockBlenderServer:
                 client_sock, _ = self.server_sock.accept()
             except OSError:
                 break
-
+            self.client_socks.append(client_sock)
             client_thread = threading.Thread(target=self._handle_client, args=(client_sock,), daemon=True)
             client_thread.start()
 
@@ -95,7 +102,7 @@ class MockBlenderServer:
         try:
             while self.running:
                 chunk = sock.recv(4096)
-                if not chunk:
+                if not chunk or not self.running:
                     break
                 buffer.extend(chunk)
 

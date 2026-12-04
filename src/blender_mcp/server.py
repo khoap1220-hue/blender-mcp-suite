@@ -40,22 +40,39 @@ logger = logging.getLogger("blender_mcp.server")
 
 def _clean_env(raw: str | None, default: str) -> str:
     val = (raw or "").strip()
-    if not val or (val.startswith("${") and val.endswith("}")):
+    if len(val) >= 2 and val[0] == val[-1] and val[0] in {'"', "'"}:
+        val = val[1:-1].strip()
+    if not val or val.startswith("${user_config.") or (val.startswith("${") and val.endswith("}")):
         return default
     return val
 
 
-def _parse_port(raw: str | None, default: int = 9876) -> int:
+def _parse_port(raw: str | int | None, default: int = 9876) -> int:
+    if isinstance(raw, int):
+        return raw if 1 <= raw <= 65535 else default
     cleaned = _clean_env(raw, str(default))
     try:
-        return int(cleaned)
+        port = int(cleaned)
     except ValueError:
         return default
+    return port if 1 <= port <= 65535 else default
+
+
+def resolve_blender_host(raw: str | None = None, default: str = "127.0.0.1") -> str:
+    """Resolve Blender daemon host, falling back to default on empty or unexpanded ${user_config.*} templates."""
+    candidate = raw if raw is not None else os.environ.get("BLENDER_HOST")
+    return _clean_env(candidate, default)
+
+
+def resolve_blender_port(raw: str | int | None = None, default: int = 9876) -> int:
+    """Resolve Blender daemon port, guarding int() against literal ${user_config.blender_port} templates."""
+    candidate = raw if raw is not None else os.environ.get("BLENDER_PORT")
+    return _parse_port(candidate, default)
 
 
 # Environment and default configurations
-DEFAULT_HOST: str = _clean_env(os.environ.get("BLENDER_HOST"), "127.0.0.1")
-DEFAULT_PORT: int = _parse_port(os.environ.get("BLENDER_PORT"), 9876)
+DEFAULT_HOST: str = resolve_blender_host()
+DEFAULT_PORT: int = resolve_blender_port()
 
 SERVER_INSTRUCTIONS = (
     "Comprehensive 3D MCP Server for Blender 4.1+ enabling automated modeling, "
@@ -69,40 +86,44 @@ _server_lock = threading.Lock()
 
 
 def get_active_daemon_manager(
-    host: str = DEFAULT_HOST,
-    port: int = DEFAULT_PORT,
+    host: str | None = None,
+    port: int | str | None = None,
 ) -> DaemonManager:
     """Get or create singleton DaemonManager."""
     global _daemon_manager
+    resolved_host = resolve_blender_host(host)
+    resolved_port = resolve_blender_port(port)
     with _server_lock:
         if _daemon_manager is None:
-            _daemon_manager = DaemonManager(host=host, port=port)
+            _daemon_manager = DaemonManager(host=resolved_host, port=resolved_port)
         return _daemon_manager
 
 
 def get_active_client(
-    host: str = DEFAULT_HOST,
-    port: int = DEFAULT_PORT,
+    host: str | None = None,
+    port: int | str | None = None,
 ) -> BlenderSocketClient:
     """
     Get or create singleton BlenderSocketClient.
     Ensures Blender daemon is running (auto-attaches or spawns headless).
     """
     global _socket_client
+    resolved_host = resolve_blender_host(host)
+    resolved_port = resolve_blender_port(port)
     with _server_lock:
         if _socket_client is None:
-            dm = get_active_daemon_manager(host=host, port=port)
+            dm = get_active_daemon_manager(host=resolved_host, port=resolved_port)
             dm.ensure_daemon_running()
 
             client = BlenderSocketClient(
-                host=host,
-                port=port,
+                host=resolved_host,
+                port=resolved_port,
                 daemon_manager=dm,
             )
             client.connect()
             _socket_client = client
             set_client(client)
-            logger.info("BlenderSocketClient initialized and connected to %s:%s", host, port)
+            logger.info("BlenderSocketClient initialized and connected to %s:%s", resolved_host, resolved_port)
         else:
             if not _socket_client.is_connected:
                 _socket_client.connect()
@@ -131,12 +152,137 @@ def shutdown_server() -> None:
 
 atexit.register(shutdown_server)
 
+def audit_3d_mesh_export_readiness_prompt(
+    object_name: str = "",
+    target_engine: str = "gltf",
+) -> str:
+    """Audit Blender mesh transforms, modifiers, scale, and PBR material slots for export readiness."""
+    clean_obj = (object_name or "").strip()
+    clean_engine = (target_engine or "gltf").strip() or "gltf"
+    scope_desc = f"mesh object `{clean_obj}`" if clean_obj else "all mesh objects in the active scene"
+    obj_step = (
+        f'2. Call `blender_get_object_info` with `name="{clean_obj}"` to inspect transforms, '
+        "bounding box, dimensions, and unapplied modifiers.\n"
+        if clean_obj
+        else "2. Call `blender_get_object_info` on each primary mesh object to inspect transforms, "
+        "bounding box, dimensions, and unapplied modifiers.\n"
+    )
+    return (
+        f"Audit 3D export readiness of {scope_desc} for `{clean_engine}` pipeline delivery:\n"
+        "1. Call `blender_get_scene_info` with `detailed=True` to inventory vertex/face counts, "
+        "hierarchy parenting, and material slots.\n"
+        f"{obj_step}"
+        "3. Flag non-uniform or unapplied scale (`scale != [1, 1, 1]`), missing Principled BSDF materials, "
+        "cyclic hierarchy issues, or excessive polygon budgets, and recommend exact `blender_transform_object` "
+        "(`apply_transform=True`) and PBR fixes."
+    )
+
+
+def stage_pbr_turntable_shot_prompt(
+    target_object: str,
+    render_engine: str = "CYCLES",
+) -> str:
+    """Stage a Principled BSDF PBR material, studio 3-point lighting, tracked camera, and render setup."""
+    clean_target = (target_object or "").strip()
+    if not clean_target:
+        raise ValueError("Missing required prompt argument: 'target_object'")
+    clean_engine = (render_engine or "CYCLES").strip().upper() or "CYCLES"
+    if clean_engine not in {"CYCLES", "BLENDER_EEVEE_NEXT", "BLENDER_WORKBENCH"}:
+        clean_engine = "CYCLES"
+    return (
+        f"Stage a clean PBR studio turntable render for `{clean_target}` using `{clean_engine}`:\n"
+        f'1. Call `blender_get_object_info` (`name="{clean_target}"`) to read world bounds and center.\n'
+        "2. Configure or verify Principled BSDF shading via `blender_create_material`, "
+        "`blender_configure_pbr`, and `blender_assign_material`.\n"
+        "3. Set up 3-point studio area lighting (`Key_Light`, `Fill_Light`, `Rim_Light`) with "
+        "`blender_setup_light` and ambient fill with `blender_setup_world_hdri`.\n"
+        f'4. Frame `{clean_target}` using `blender_setup_camera` (`focal_length=50.0`, `set_active=True`) '
+        f'and lock aim with `blender_camera_track_to` (`target_object="{clean_target}"`).\n'
+        f'5. Call `blender_configure_render_engine` (`engine="{clean_engine}"`, `film_transparent=True`) '
+        "and capture a preview with `blender_get_viewport_screenshot`."
+    )
+
+
+BLENDER_MCP_PROMPTS: tuple[dict[str, Any], ...] = (
+    {
+        "name": "audit-3d-mesh-export-readiness",
+        "description": (
+            "Inspect scene hierarchy, mesh transforms, unapplied scale, modifiers, and PBR material "
+            "slots before GLB/FBX game-engine export."
+        ),
+        "arguments": [
+            {
+                "name": "object_name",
+                "description": "Optional target mesh object name (audits entire scene if omitted).",
+                "required": False,
+            },
+            {
+                "name": "target_engine",
+                "description": "Target export profile ('gltf', 'unity', or 'unreal'; default: 'gltf').",
+                "required": False,
+            },
+        ],
+    },
+    {
+        "name": "stage-pbr-turntable-shot",
+        "description": (
+            "Configure Principled BSDF PBR shading, 3-point studio lighting, Track-To camera, "
+            "and transparent Cycles/Eevee render settings for a target 3D object."
+        ),
+        "arguments": [
+            {
+                "name": "target_object",
+                "description": "Exact name of the target 3D object in the Blender scene.",
+                "required": True,
+            },
+            {
+                "name": "render_engine",
+                "description": "Render engine ('CYCLES' or 'BLENDER_EEVEE_NEXT'; default: 'CYCLES').",
+                "required": False,
+            },
+        ],
+    },
+)
+
+
+def dispatch_blender_prompt(name: str, arguments: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """Render an MCP GetPromptResult payload or raise KeyError / ValueError."""
+    args = arguments if isinstance(arguments, Mapping) else {}
+    if name == "audit-3d-mesh-export-readiness":
+        text = audit_3d_mesh_export_readiness_prompt(
+            object_name=str(args.get("object_name", "") or ""),
+            target_engine=str(args.get("target_engine", "gltf") or "gltf"),
+        )
+        return {
+            "description": BLENDER_MCP_PROMPTS[0]["description"],
+            "messages": [{"role": "user", "content": {"type": "text", "text": text}}],
+        }
+    if name == "stage-pbr-turntable-shot":
+        text = stage_pbr_turntable_shot_prompt(
+            target_object=str(args.get("target_object", "")),
+            render_engine=str(args.get("render_engine", "CYCLES") or "CYCLES"),
+        )
+        return {
+            "description": BLENDER_MCP_PROMPTS[1]["description"],
+            "messages": [{"role": "user", "content": {"type": "text", "text": text}}],
+        }
+    raise KeyError(name)
+
+
 if FastMCP is not None:
     mcp: Any = FastMCP(
         name="Blender MCP Server",
         instructions=SERVER_INSTRUCTIONS,
     )
     register_all_tools(mcp)
+    mcp.prompt(
+        name="audit-3d-mesh-export-readiness",
+        description=BLENDER_MCP_PROMPTS[0]["description"],
+    )(audit_3d_mesh_export_readiness_prompt)
+    mcp.prompt(
+        name="stage-pbr-turntable-shot",
+        description=BLENDER_MCP_PROMPTS[1]["description"],
+    )(stage_pbr_turntable_shot_prompt)
 else:  # pragma: no cover
     mcp = None
 
@@ -307,7 +453,20 @@ class BlenderStdioServer:
         if method == "resources/templates/list":
             return _jsonrpc_result(req_id, {"resourceTemplates": []})
         if method == "prompts/list":
-            return _jsonrpc_result(req_id, {"prompts": []})
+            return _jsonrpc_result(req_id, {"prompts": list(BLENDER_MCP_PROMPTS)})
+        if method == "prompts/get":
+            prompt_name = params_map.get("name")
+            raw_pargs = params_map.get("arguments")
+            if raw_pargs is None:
+                raw_pargs = {}
+            if not isinstance(prompt_name, str) or not isinstance(raw_pargs, Mapping):
+                return _jsonrpc_error(req_id, JSONRPC_INVALID_PARAMS, "Invalid prompt parameters.")
+            try:
+                return _jsonrpc_result(req_id, dispatch_blender_prompt(prompt_name, raw_pargs))
+            except KeyError:
+                return _jsonrpc_error(req_id, JSONRPC_INVALID_PARAMS, f"Unknown prompt: {prompt_name!r}")
+            except ValueError as exc:
+                return _jsonrpc_error(req_id, JSONRPC_INVALID_PARAMS, str(exc))
         if method == "tools/call":
             tool_name = params_map.get("name")
             raw_args = params_map.get("arguments")
@@ -390,8 +549,13 @@ def run_stdio_server(stdin: BinaryIO | None = None, stdout: BinaryIO | None = No
 def main() -> None:
     """CLI entry point for running the Blender MCP Server."""
     parser = argparse.ArgumentParser(description="Blender Model Context Protocol (MCP) Server")
-    parser.add_argument("--host", default=DEFAULT_HOST, help="Blender daemon host (default: 127.0.0.1)")
-    parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Blender daemon port (default: 9876)")
+    parser.add_argument("--host", default=resolve_blender_host(), help="Blender daemon host (default: 127.0.0.1)")
+    parser.add_argument(
+        "--port",
+        type=lambda v: resolve_blender_port(v, 9876),
+        default=resolve_blender_port(),
+        help="Blender daemon port (default: 9876)",
+    )
     parser.add_argument("--transport", default="stdio", choices=["stdio", "sse"], help="MCP transport (default: stdio)")
     parser.add_argument("--debug", action="store_true", help="Enable debug logging")
 
