@@ -228,7 +228,16 @@ The repository features a **4-tier test architecture** containing **76 automated
 
 ## 6. 1-Click Quickstart
 
-> **1-Click Claude Desktop Bundle (`.mcpb`) & `uvx`:** Download [`blender-mcp-suite.mcpb`](https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.0/blender-mcp-suite.mcpb) or run directly via `uvx --from git+https://github.com/khoap1220-hue/blender-mcp-suite.git blender-mcp`.
+### Instant `uvx` Wheel & 1-Click `.mcpb` Bundle
+
+- **1-Click Claude Desktop Bundle (`.mcpb`):** Download [`blender-mcp-suite.mcpb`](https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender-mcp-suite.mcpb) and open it in Claude Desktop.
+- **Zero-Clone `uvx` Prebuilt Wheel:**
+  ```bash
+  uvx --from https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender_mcp_suite-1.0.2-py3-none-any.whl blender-mcp
+  ```
+
+
+> **1-Click Claude Desktop Bundle (`.mcpb`) & `uvx`:** Download [`blender-mcp-suite.mcpb`](https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender-mcp-suite.mcpb) or run directly via `uvx --from git+https://github.com/khoap1220-hue/blender-mcp-suite.git blender-mcp`.
 
 ### Launch the MCP Server Locally (1-Click)
 
