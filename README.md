@@ -1,12 +1,14 @@
 # Blender MCP (Model Context Protocol) Suite for Windows
 
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.khoap1220--hue%2Fblender--mcp--suite-0f766e?logo=anthropic&logoColor=white)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.khoap1220-hue%2Fblender-mcp-suite/versions/latest)
+[![khoap1220-hue/blender-mcp-suite MCP server](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite/badges/score.svg)](https://glama.ai/mcp/servers/@khoap1220-hue/blender-mcp-suite)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Secured with mcp-tool-guard](https://img.shields.io/badge/Secured_with-mcp--tool--guard-16a34a?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
+[![MCPRush Grade-A](https://img.shields.io/badge/MCPRush-Grade--A%20Profile-2563eb)](https://mcprush.com/khoap1220-hue)
 [![Blender 4.1+](https://img.shields.io/badge/Blender-4.1%2B-orange.svg)](https://www.blender.org/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Model Context Protocol](https://img.shields.io/badge/Protocol-MCP%20JSON--RPC-green.svg)](https://modelcontextprotocol.io/)
-[![Test Suite](https://img.shields.io/badge/Tests-76%2F76%20Passing%20(100%25)-brightgreen.svg)]()
-[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)]()
-[![khoap1220-hue/blender-mcp-suite MCP server](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite/badges/score.svg)](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite)
-[![MCPRush Grade-A](https://img.shields.io/badge/MCPRush-Grade--A%20Profile-2563eb)](https://mcprush.com/khoap1220-hue)
+[![Test Suite](https://img.shields.io/badge/Tests-76%2F76%20Passing%20(100%25)-brightgreen.svg)](TEST_READY.md)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)](PROJECT.md)
 
 Production-grade, resilient **Model Context Protocol (MCP)** server suite providing deep two-way integration into **Blender 4.1+** on Windows. Designed for autonomous AI agents and developer workflows across **Antigravity**, **Cursor**, **Claude Desktop**, and custom MCP clients.
 
@@ -226,7 +228,9 @@ The repository features a **4-tier test architecture** containing **76 automated
 
 ## 6. 1-Click Quickstart
 
-### Launch the MCP Server (1-Click)
+> **1-Click Claude Desktop Bundle (`.mcpb`) & `uvx`:** Download [`blender-mcp-suite.mcpb`](https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.0/blender-mcp-suite.mcpb) or run directly via `uvx --from git+https://github.com/khoap1220-hue/blender-mcp-suite.git blender-mcp`.
+
+### Launch the MCP Server Locally (1-Click)
 
 Double-click `run_server.bat` or run from terminal:
 ```cmd
@@ -409,3 +413,15 @@ y:\MCP Blender Agent\
 Need a production-hardened MCP server (OAuth 2.1, tenant scoping, annotation mutation guards, Official Registry `server.json` + Glama Grade-A) or replay-safe Stripe/HubSpot/n8n webhook integration?
 - **48h Fixed Starter Slice:** $145 via 0%-fee [Contra Escrow](https://contra.com/khoa_phan_abmwtndn) (100% async — written spec, tested GitHub PR & 2-min walkthrough)
 - **Portfolio & Services:** [khoaphan.dev/services](https://khoaphan.dev/services/?ref=mcp-readme)
+
+---
+
+## Related Open-Source MCP & A2A Security Suite
+
+| Project | Focus & Verification |
+| :--- | :--- |
+| [**`mcp-tool-guard` & `a2a-card-guard`**](https://github.com/khoap1220-hue/mcp-tool-guard) | Zero-dep MCP & A2A v1.0 security guard, 11-CVE multi-lang SCA, RFC 8785 JCS/JWKS verifier & GitHub Action (*Featured in `awesome-a2a`*) |
+| [**`caido-mcp`**](https://github.com/khoap1220-hue/caido-mcp) · [**`anythingllm-mcp`**](https://github.com/khoap1220-hue/anythingllm-mcp) | Official Anthropic MCP Registry servers for Caido AppSec HTTPQL traffic/findings & AnythingLLM RAG workspaces with fail-closed ACLs |
+| [**`blender-mcp-suite`**](https://github.com/khoap1220-hue/blender-mcp-suite) · [**`shopnex-mcp`**](https://github.com/khoap1220-hue/shopnex-mcp) | Official Anthropic MCP Registry servers for 21-tool Blender 4.1+ 3D automation (zero-zombie Job Objects) & ShopNex e-commerce operations |
+| [**`wakatime-mcp`**](https://github.com/khoap1220-hue/wakatime-mcp) · [**`trefle-mcp`**](https://github.com/khoap1220-hue/trefle-mcp) | Read-only Official Anthropic MCP Registry servers for WakaTime developer productivity telemetry & Trefle botanical species data |
+| [**`khoaphan.dev`**](https://khoaphan.dev/?ref=gh-blender-mcp) | Architecture notes, live Ed25519-signed A2A `v1.0.1` node & custom MCP engineering sprints (`100%` written async, zero live meetings) |
