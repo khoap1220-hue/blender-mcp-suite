@@ -3,12 +3,14 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.khoap1220--hue%2Fblender--mcp--suite-0f766e?logo=anthropic&logoColor=white)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.khoap1220-hue%2Fblender-mcp-suite/versions/latest)
 [![khoap1220-hue/blender-mcp-suite MCP server](https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite/badges/score.svg)](https://glama.ai/mcp/servers/@khoap1220-hue/blender-mcp-suite)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Secured with mcp-tool-guard](https://img.shields.io/badge/Secured_with-mcp--tool--guard-16a34a?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
+[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-00c853?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
 [![MCPRush Grade-A](https://img.shields.io/badge/MCPRush-Grade--A%20Profile-2563eb)](https://mcprush.com/khoap1220-hue)
 [![Blender 4.1+](https://img.shields.io/badge/Blender-4.1%2B-orange.svg)](https://www.blender.org/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Test Suite](https://img.shields.io/badge/Tests-76%2F76%20Passing%20(100%25)-brightgreen.svg)](TEST_READY.md)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-lightgrey.svg)](PROJECT.md)
+
+> 🛡️ **Security Audited by [mcp-tool-guard](https://github.com/khoap1220-hue/mcp-tool-guard)** — scan your own Claude Code / Cursor / MCP configs offline in 1 second.
 
 Production-grade, resilient **Model Context Protocol (MCP)** server suite providing deep two-way integration into **Blender 4.1+** on Windows. Designed for autonomous AI agents and developer workflows across **Antigravity**, **Cursor**, **Claude Desktop**, and custom MCP clients.
 
@@ -235,7 +237,6 @@ The repository features a **4-tier test architecture** containing **76 automated
   ```bash
   uvx --from https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender_mcp_suite-1.0.2-py3-none-any.whl blender-mcp
   ```
-
 
 > **1-Click Claude Desktop Bundle (`.mcpb`) & `uvx`:** Download [`blender-mcp-suite.mcpb`](https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender-mcp-suite.mcpb) or run directly via `uvx --from git+https://github.com/khoap1220-hue/blender-mcp-suite.git blender-mcp`.
 
