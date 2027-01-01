@@ -33,7 +33,7 @@ def _sanitize_startup_env() -> None:
 
 _sanitize_startup_env()
 
-SERVER_VERSION = "1.0.2"
+SERVER_VERSION = "1.0.3"
 SERVER_INSTRUCTIONS = 'Comprehensive 3D MCP Server for Blender 4.1+ enabling automated modeling, PBR materials, rigging, lighting, and rendering.'
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"

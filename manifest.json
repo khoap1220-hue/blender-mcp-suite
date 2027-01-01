@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "blender-mcp-suite",
   "display_name": "Blender 4.1+ Resilient 3D MCP Suite",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "21-tool Blender 4.1+ MCP server with Windows Job Object anti-zombie containment and auto-reconnect.",
   "author": {
     "name": "Khoa Phan",

@@ -3,7 +3,7 @@
   "name": "io.github.khoap1220-hue/blender-mcp-suite",
   "title": "Blender 4.1+ Zero-Zombie 3D MCP Suite",
   "description": "21-tool Blender 4.1+ MCP server with Job Object zero-zombie containment and <210ms auto-reconnect.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://khoaphan.dev/services/?ref=mcp-registry-blender",
   "icons": [
     {
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.2/blender-mcp-suite.mcpb",
-      "fileSha256": "1485a0510a9531635783da3b80a4b55aecc2f37d247d1da6c3fef382dc517e4c",
+      "identifier": "https://github.com/khoap1220-hue/blender-mcp-suite/releases/download/v1.0.3/blender-mcp-suite.mcpb",
+      "fileSha256": "c70a7172337adcf0f4b27dd2b30a460cfc7fb49c038b1a658aa4137fffe76647",
       "transport": {
         "type": "stdio"
       },

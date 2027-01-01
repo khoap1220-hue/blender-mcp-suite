@@ -200,7 +200,7 @@ def test_unpacked_mcpb_v03_bundle_external_cwd_wiped_env_under_150ms() -> None:
         assert best_ms < 150.0, f"Boot exceeded 150ms: {best_ms:.2f}ms"
         frames = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
         assert len(frames) == 4
-        assert frames[0]["result"]["serverInfo"]["version"] == "1.0.2"
+        assert frames[0]["result"]["serverInfo"]["version"] == "1.0.3"
         assert len(frames[1]["result"]["tools"]) == 21
         assert len(frames[2]["result"]["prompts"]) == 2
         assert "Cube" in frames[3]["result"]["messages"][0]["content"]["text"]
