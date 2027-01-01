@@ -539,9 +539,10 @@ class DaemonManager:
         if daemon_script_path:
             self.daemon_script_path = Path(daemon_script_path).resolve()
         else:
-            # Default to y:\MCP Blender Agent\daemon\blender_mcp_daemon.py
-            repo_root = Path(__file__).resolve().parents[2]
-            self.daemon_script_path = repo_root / "daemon" / "blender_mcp_daemon.py"
+            # Prefer packaged script (wheel / uvx install); fall back to checkout root daemon/
+            packaged_daemon = Path(__file__).resolve().parent / "daemon" / "blender_mcp_daemon.py"
+            checkout_daemon = Path(__file__).resolve().parents[2] / "daemon" / "blender_mcp_daemon.py"
+            self.daemon_script_path = packaged_daemon if packaged_daemon.is_file() else checkout_daemon
 
         self.detector = BlenderBinaryDetector()
         self.job_object = WindowsJobObject()

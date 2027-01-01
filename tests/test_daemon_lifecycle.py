@@ -210,3 +210,19 @@ def test_daemon_port_conflict_detection():
         assert probe is None
     finally:
         s.close()
+def test_default_daemon_script_resolves_inside_package():
+    """Verify DaemonManager resolves packaged blender_mcp/daemon/blender_mcp_daemon.py and CLI shim works."""
+    mgr = DaemonManager()
+    expected = Path(__file__).resolve().parents[1] / "src" / "blender_mcp" / "daemon" / "blender_mcp_daemon.py"
+    assert mgr.daemon_script_path == expected.resolve()
+    assert mgr.daemon_script_path.is_file()
+
+    # Package-mode import must resolve mock_bpy fallback cleanly when bpy is absent
+    from blender_mcp.daemon import blender_mcp_daemon as pkg_daemon
+    assert hasattr(pkg_daemon, "BlenderMCPDaemon")
+
+    # Root checkout CLI shim must remain executable
+    shim = Path(__file__).resolve().parents[1] / "daemon" / "blender_mcp_daemon.py"
+    res = subprocess.run([sys.executable, "-B", str(shim), "--", "--help"], capture_output=True, text=True, timeout=5)
+    assert res.returncode == 0, res.stderr
+    assert "Blender MCP Headless Daemon Runner" in res.stdout
