@@ -426,6 +426,12 @@ Need a production-hardened MCP server (OAuth 2.1, tenant scoping, annotation mut
 
 ---
 
+## Production Blueprint & Audits
+
+- **Self-Serve Blueprint (`$29`, instant download):** Production A2A `v1.0.1`, `.mcpb` `v0.3` & `x402` Security Blueprint — [khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint](https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint).
+
+---
+
 ## Related Open-Source MCP & A2A Security Suite
 
 | Project | Focus & Verification |
